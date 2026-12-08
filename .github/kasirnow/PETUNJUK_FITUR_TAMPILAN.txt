@@ -1,0 +1,20 @@
+FITUR TAMBAHAN KASIRNOW
+
+1. Ekstrak folder kasirnow ke htdocs seperti instalasi sebelumnya.
+2. Buka phpMyAdmin, pilih database db_kasir.
+3. Jalankan isi file MIGRASI_DATABASE.sql satu kali.
+4. Pastikan folder uploads dapat ditulisi oleh PHP/web server.
+5. Login ke aplikasi, lalu klik menu Pengaturan.
+6. Pada Pengaturan Tampilan, pilih warna dan/atau unggah background.
+7. Pada Profil Pengguna, ubah nama dan unggah foto profil.
+8. Untuk menambah foto barang, buka halaman Admin lalu gunakan form Tambah Produk Baru.
+
+Format gambar yang didukung: JPG, PNG, WEBP. Maksimal 3 MB per gambar.
+
+Catatan:
+- Pengaturan warna dan background berlaku untuk seluruh pengguna toko.
+- Foto profil berlaku untuk akun masing-masing.
+- Foto produk tampil pada hasil pencarian barang di halaman kasir.
+- Jangan hapus folder uploads setelah gambar diunggah.
+- File MIGRASI_DATABASE.sql hanya dijalankan satu kali. Jika kolom gambar/foto sudah ada,
+  hapus baris ALTER TABLE yang bersangkutan sebelum menjalankan migrasi.
