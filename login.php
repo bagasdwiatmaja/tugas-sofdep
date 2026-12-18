@@ -12,6 +12,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 head('Masuk ke KasirNow'); ?>
 <div class="wrap" style="max-width:340px"><div class="card"><h2>Selamat datang</h2><p style="color:#718096;margin:0">Masuk untuk mulai menggunakan sistem kasir.</p>
-<form method="post"><label for="username">Username</label><input id="username" name="username" placeholder="Masukkan username" required autofocus>
+<form method="post" action="login.html"><label for="username">Username</label><input id="username" name="username" placeholder="Masukkan username" required autofocus>
 <label for="pin">PIN</label><input id="pin" name="pin" type="password" placeholder="Masukkan PIN" required>
 <button type="submit">Masuk ke aplikasi</button></form><p class="err"><?=h($err)?></p></div></div></body></html>

@@ -8,7 +8,7 @@ try {
 } catch (PDOException $e) { die('Koneksi database gagal. Cek config.php'); }
 
 function user() { return $_SESSION['user'] ?? null; }
-function wajib_login() { if (!user()) { header('Location: login.php'); exit; } }
+function wajib_login() { if (!user()) { header('Location: login.html'); exit; } }
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function rp($n) { return 'Rp '.number_format((float)$n, 0, ',', '.'); }
 function json_out($d, $c = 200) { http_response_code($c); echo json_encode($d); exit; }
@@ -24,7 +24,7 @@ function izin($aksi) {
 function wajib_izin($aksi) {
   if (izin($aksi)) return;
   audit('DITOLAK: '.$aksi);
-  if (basename($_SERVER['SCRIPT_NAME']) === 'api.php') json_out(['error' => 'Akses ditolak'], 403);
+  if (in_array(basename($_SERVER['SCRIPT_NAME']), ['api.php', 'api.html'], true)) json_out(['error' => 'Akses ditolak'], 403);
   http_response_code(403); die('Akses ditolak');
 }
 

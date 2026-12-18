@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->prepare("INSERT INTO pelanggan (nama,hp,level_id) VALUES (?,?,(SELECT id FROM level_member ORDER BY min_poin LIMIT 1))")->execute([$_POST['nama'], $_POST['hp'] ?: null]);
         audit('tambah_pelanggan', null, $_POST['nama']); break;
     }
-    $pdo->commit(); header('Location: admin.php?ok=1'); exit;
+    $pdo->commit(); header('Location: admin.html?ok=1'); exit;
   } catch (Throwable $e) {
     if ($pdo->inTransaction()) $pdo->rollBack();
     $pesan = 'Gagal: '.($e instanceof PDOException ? ($e->errorInfo[2] ?? 'kesalahan database') : $e->getMessage());
@@ -65,7 +65,7 @@ $sup = $pdo->query("SELECT * FROM supplier")->fetchAll();
 $var = $pdo->query("SELECT v.*,p.nama produk FROM varian v JOIN produk p ON p.id=v.produk_id ORDER BY p.nama,v.nama_varian")->fetchAll();
 $csrf = '<input type="hidden" name="csrf" value="'.csrf().'">';
 head('Admin'); ?>
-<div class="bar"><b><?=h(setting('nama_toko'))?> <small>Pengelolaan toko</small></b><span><a href="index.html">Halaman kasir</a><a href="logout.php">Keluar</a></span></div>
+<div class="bar"><b><?=h(setting('nama_toko'))?> <small>Pengelolaan toko</small></b><span><a href="index.html">Halaman kasir</a><a href="logout.html">Keluar</a></span></div>
 <div class="wrap">
 <p class="<?=strpos($pesan, 'Gagal') === 0 ? 'err' : 'ok'?>"><?=h($pesan)?></p>
 
@@ -79,7 +79,7 @@ head('Admin'); ?>
 
 <div class="card"><h3>Riwayat transaksi terbaru</h3><p>Klik nomor struk untuk melihat atau mencetak bukti transaksi.</p><table><tr><th>No</th><th>Waktu</th><th>Total</th><th>Status</th><th></th></tr>
 <?php foreach ($pdo->query("SELECT id,no_struk,waktu,total,status FROM transaksi ORDER BY id DESC LIMIT 20") as $t): ?>
-<tr><td><a href="struk.php?id=<?=$t['id']?>" target="_blank"><?=h($t['no_struk'])?></a></td><td><?=h($t['waktu'])?></td><td><?=rp($t['total'])?></td><td><?=$t['status']?></td>
+<tr><td><a href="struk.html?id=<?=$t['id']?>" target="_blank"><?=h($t['no_struk'])?></a></td><td><?=h($t['waktu'])?></td><td><?=rp($t['total'])?></td><td><?=$t['status']?></td>
 <td><?php if ($t['status'] !== 'VOID'): ?><button onclick="voidTrx(<?=$t['id']?>)">Void</button><?php endif; ?></td></tr><?php endforeach; ?></table></div>
 
 <div class="card"><h3>Tambah produk baru</h3><p>Masukkan informasi barang yang akan dijual.</p><form method="post"><?=$csrf?><input type="hidden" name="act" value="produk">
@@ -108,7 +108,7 @@ head('Admin'); ?>
 async function voidTrx(id){
   const alasan=prompt('Alasan void (wajib):'); if(!alasan) return;
   const pin=<?=izin('void') ? "''" : "prompt('PIN Owner:')"?>;
-  const r=await fetch('api.php?a=void',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF':'<?=csrf()?>'},body:JSON.stringify({id,alasan,supervisor_pin:pin})});
+  const r=await fetch('api.html?a=void',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF':'<?=csrf()?>'},body:JSON.stringify({id,alasan,supervisor_pin:pin})});
   const d=await r.json(); if(d.error) alert(d.error); else location.reload();
 }
 </script></body></html>

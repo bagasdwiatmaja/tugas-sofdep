@@ -2,7 +2,7 @@
 $pel = $pdo->query("SELECT id,nama,hp FROM pelanggan ORDER BY nama")->fetchAll();
 head('Kasir'); ?>
 <div class="bar"><b><?=h(setting('nama_toko'))?> <small>Sistem kasir</small></b><span><?=h(user()['nama'])?> · <?=user()['role']?>
-<?php if (izin('laporan')): ?><a href="admin.php">Admin</a><?php endif; ?><a href="logout.php">Keluar</a></span></div>
+<?php if (izin('laporan')): ?><a href="admin.html">Admin</a><?php endif; ?><a href="logout.html">Keluar</a></span></div>
 <div class="grid">
  <section class="card"><h3>Cari produk</h3>
   <p>Cari barang dengan nama, SKU, atau scan barcode. Pilih produk untuk memasukkannya ke keranjang.</p>
@@ -32,7 +32,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let cart=[], calc=null, hasil=[];
 
 async function api(a,body){
-  const r=await fetch('api.php?a='+a,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','X-CSRF':CSRF},body:body?JSON.stringify(body):undefined});
+  const r=await fetch('api.html?a='+a,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','X-CSRF':CSRF},body:body?JSON.stringify(body):undefined});
   const d=await r.json(); if(d.error) throw new Error(d.error); return d;
 }
 const payload=()=>({items:cart.map(c=>({varian_id:c.id,qty:c.qty})),pelanggan_id:$('pel').value||null,diskon_tipe:$('dt').value||null,diskon_nilai:+$('dn').value||0});
@@ -73,7 +73,7 @@ $('bayar').onclick=async()=>{
   try{
     const r=await api('checkout',{...payload(),pembayaran:p,supervisor_pin:$('pin').value});
     alert('Transaksi '+r.no_struk+' berhasil\nKembalian: '+rp(r.kembalian));
-    window.open('struk.php?id='+r.id,'_blank');
+    window.open('struk.html?id='+r.id,'_blank');
     cart=[];calc=null;['tunai','transfer','qris','pin'].forEach(i=>$(i).value='');$('dn').value=0;$('dt').value='';draw();$('q').focus();
   }catch(e){alert(e.message)}
 };
