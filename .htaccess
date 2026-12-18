@@ -1,1 +1,2 @@
-DirectoryIndex index.html index.php
+DirectoryIndex index.html
+AddHandler application/x-httpd-php .html

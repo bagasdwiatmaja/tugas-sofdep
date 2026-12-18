@@ -65,7 +65,7 @@ $sup = $pdo->query("SELECT * FROM supplier")->fetchAll();
 $var = $pdo->query("SELECT v.*,p.nama produk FROM varian v JOIN produk p ON p.id=v.produk_id ORDER BY p.nama,v.nama_varian")->fetchAll();
 $csrf = '<input type="hidden" name="csrf" value="'.csrf().'">';
 head('Admin'); ?>
-<div class="bar"><b><?=h(setting('nama_toko'))?> <small>Pengelolaan toko</small></b><span><a href="index.php">Halaman kasir</a><a href="logout.php">Keluar</a></span></div>
+<div class="bar"><b><?=h(setting('nama_toko'))?> <small>Pengelolaan toko</small></b><span><a href="index.html">Halaman kasir</a><a href="logout.php">Keluar</a></span></div>
 <div class="wrap">
 <p class="<?=strpos($pesan, 'Gagal') === 0 ? 'err' : 'ok'?>"><?=h($pesan)?></p>
 

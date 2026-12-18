@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if ($u && password_verify($_POST['pin'] ?? '', $u['pin_hash'])) {
     session_regenerate_id(true);
     $_SESSION['user'] = ['id' => $u['id'], 'nama' => $u['nama'], 'role' => $u['role']];
-    csrf(); audit('login'); header('Location: index.php'); exit;
+    csrf(); audit('login'); header('Location: index.html'); exit;
   }
   $err = 'Username atau PIN salah';
 }
