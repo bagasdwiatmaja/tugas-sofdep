@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KasirNow</title>
+  <style>
+    :root { color-scheme: light; --brand:#2547e8; --bg:#f3f5f8; --line:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:#111827; }
+    .shell { display:grid; grid-template-columns:220px minmax(0,1fr); height:100vh; }
+    aside { background:#fff; border-right:1px solid var(--line); padding:18px 14px; overflow-y:auto; }
+    aside h1 { margin:2px 8px 18px; font-size:20px; color:var(--brand); }
+    nav { display:grid; gap:6px; }
+    nav a { color:#374151; text-decoration:none; font-weight:650; padding:10px 12px; border-radius:9px; }
+    nav a:hover, nav a.active { color:#fff; background:var(--brand); }
+    main { min-width:0; background:#fff; }
+    iframe { width:100%; height:100%; border:0; background:#fff; }
+    .note { margin:14px 8px 0; color:#6b7280; font-size:12px; line-height:1.45; }
+    @media (max-width:700px) {
+      .shell { grid-template-columns:1fr; grid-template-rows:auto 1fr; }
+      aside { border-right:0; border-bottom:1px solid var(--line); }
+      aside h1 { margin-bottom:10px; }
+      nav { display:flex; overflow-x:auto; }
+      nav a { white-space:nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <h1>KasirNow</h1>
+      <nav aria-label="Halaman aplikasi">
+        <a class="active" href="login.php" target="app-frame" data-page>Masuk</a>
+        <a href="index.php" target="app-frame" data-page>Kasir</a>
+        <a href="admin.php" target="app-frame" data-page>Admin</a>
+        <a href="reset_pin.php" target="app-frame" data-page>Reset PIN</a>
+      </nav>
+      <p class="note">Halaman PHP dijalankan oleh server hosting dan ditampilkan di panel ini.</p>
+    </aside>
+    <main>
+      <iframe name="app-frame" title="Aplikasi KasirNow" src="login.php"></iframe>
+    </main>
+  </div>
+  <script>
+    document.querySelectorAll('[data-page]').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('[data-page]').forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
